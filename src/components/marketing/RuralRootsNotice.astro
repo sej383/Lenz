@@ -1,0 +1,85 @@
+---
+// Low-key merger notice for former/current Rural Roots Marketing & Media
+// clients who land on thelenzway.com looking for Rural Roots. Deliberately
+// placed only on this Marketing service page (not the homepage) — it's
+// here to reassure, not to promote the merger as a headline.
+import { Image } from "astro:assets";
+import ruralRootsLogo from "../../assets/logo/rural-roots-logo.png";
+---
+
+<section class="section section--light rural-roots-notice">
+  <div class="container">
+    <div class="rural-roots-notice__card">
+      <div class="rural-roots-notice__logo">
+        <Image src={ruralRootsLogo} alt="Rural Roots Marketing & Media logo" width={320} />
+      </div>
+      <div class="rural-roots-notice__body">
+        <span class="eyebrow">Looking for Rural Roots Marketing &amp; Media?</span>
+        <h3>Rural Roots Is Now Part of LENZ</h3>
+        <p>
+          You're in the right place. Rural Roots Marketing &amp; Media has joined LENZ's Marketing
+          &amp; Business Solutions team — the same relationship and hands-on support you already
+          know, now backed by LENZ's full range of marketing, visibility, and visual media
+          services. Nothing about how we work with you is changing, and reaching out is just as
+          easy as it's always been.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .rural-roots-notice {
+    padding-block: var(--space-lg);
+  }
+
+  .rural-roots-notice__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-sm);
+    max-width: 42rem;
+    margin-inline: auto;
+    padding: var(--space-sm);
+    border: 1px solid rgba(165, 114, 52, 0.22);
+    border-radius: var(--radius-sm);
+    text-align: center;
+  }
+
+  .rural-roots-notice__logo {
+    flex-shrink: 0;
+    width: 9rem;
+  }
+
+  .rural-roots-notice__logo :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .rural-roots-notice__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+  }
+
+  .rural-roots-notice__body h3 {
+    font-size: var(--step-1);
+  }
+
+  .rural-roots-notice__body p {
+    color: var(--color-charcoal);
+  }
+
+  @media (min-width: 40em) {
+    .rural-roots-notice__card {
+      flex-direction: row;
+      text-align: left;
+      gap: var(--space-md);
+    }
+
+    .rural-roots-notice__body {
+      align-items: flex-start;
+    }
+  }
+</style>
