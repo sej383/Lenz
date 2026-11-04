@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.thelenzway.com/sitemap-index.xml
+Sitemap: https://thelenzway.com/sitemap-index.xml

@@ -12,14 +12,20 @@
 # pair of the SAME registered domain, not a different aliased domain. These host-scoped rules force
 # every request on any legacy/merged hostname to the new canonical domain first, preserving the
 # path; the unqualified rules below then handle the old-Wix-path-specific remapping as a second hop
-# once the request lands on www.thelenzway.com. Must stay first in this file so they win over the
+# once the request lands on thelenzway.com. Must stay first in this file so they win over the
 # path-only rules for requests still arriving on the legacy hostnames.
-https://throughthelenzphoto.com/*      https://www.thelenzway.com/:splat   301!
-https://www.throughthelenzphoto.com/*  https://www.thelenzway.com/:splat   301!
-https://lenzphotos.com/*               https://www.thelenzway.com/:splat   301!
-https://www.lenzphotos.com/*           https://www.thelenzway.com/:splat   301!
-https://ruralrootsmarketing.com/*      https://www.thelenzway.com/:splat   301!
-https://www.ruralrootsmarketing.com/*  https://www.thelenzway.com/:splat   301!
+#
+# Target is the bare apex (no www) — Netlify's actual primary domain for this
+# site is thelenzway.com, with www.thelenzway.com redirecting to it (not the
+# other way around), confirmed live 2026-11-04. Pointing these at www here
+# would add an extra redirect hop and mismatch the canonical URLs this site
+# emits (astro.config.mjs `site`, sitemap, robots.txt all use the bare apex).
+https://throughthelenzphoto.com/*      https://thelenzway.com/:splat   301!
+https://www.throughthelenzphoto.com/*  https://thelenzway.com/:splat   301!
+https://lenzphotos.com/*               https://thelenzway.com/:splat   301!
+https://www.lenzphotos.com/*           https://thelenzway.com/:splat   301!
+https://ruralrootsmarketing.com/*      https://thelenzway.com/:splat   301!
+https://www.ruralrootsmarketing.com/*  https://thelenzway.com/:splat   301!
 
 /about                          /about/                          301
 /contact                        /contact/                        301
