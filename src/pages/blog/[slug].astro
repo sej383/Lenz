@@ -27,6 +27,7 @@ const formatDate = (date: Date) => date.toLocaleDateString("en-US", { year: "num
 // needs its own destination — no schema field needed for this.
 const ctaByCategory: Record<string, { label: string; href: string; external: boolean }> = {
   "Real Estate": { label: "Book Real Estate", href: siteConfig.bookRealEstateUrl, external: true },
+  Marketing: { label: "Let's Talk About Your Business", href: "/contact/", external: false },
 };
 const cta = ctaByCategory[post.data.category] ?? { label: "Start a Project", href: "/contact/", external: false };
 
@@ -43,7 +44,12 @@ const jsonLd = {
 };
 ---
 
-<BaseLayout title={`${post.data.title} — LENZ`} description={description} type="article">
+<BaseLayout
+  title={`${post.data.title} — LENZ`}
+  description={description}
+  image={post.data.image.src}
+  type="article"
+>
   <Header />
   <main id="main-content">
     <article class="blog-article">
@@ -84,6 +90,22 @@ const jsonLd = {
         <div class="container blog-article__body">
           <Content />
         </div>
+
+        {post.data.supportingImages.length > 0 && (
+          <div class="container blog-article__gallery">
+            {post.data.supportingImages.map((img) => (
+              <div class="blog-article__gallery-item">
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  widths={[400, 650, 900]}
+                  width={900}
+                  sizes="(min-width: 50em) 33vw, 90vw"
+                />
+              </div>
+            ))}
+          </div>
+        )}
 
         <div class="container blog-article__closing">
           <p>
@@ -195,6 +217,32 @@ const jsonLd = {
     color: var(--color-bronze);
     text-decoration: underline;
     text-underline-offset: 0.15em;
+  }
+
+  .blog-article__gallery {
+    max-width: 42rem;
+    margin: var(--space-lg) auto 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-xs);
+  }
+
+  .blog-article__gallery-item {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 1px solid rgba(165, 114, 52, 0.16);
+  }
+
+  .blog-article__gallery-item :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (min-width: 40em) {
+    .blog-article__gallery {
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
 
   .blog-article__closing {

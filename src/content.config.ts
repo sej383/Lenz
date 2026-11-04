@@ -14,10 +14,19 @@ const blog = defineCollection({
       // Optional hand-written SEO description, distinct from the on-page
       // excerpt. Falls back to excerpt when unset — see article template.
       metaDescription: z.string().optional(),
-      category: z.enum(["Real Estate", "Commercial", "Branding", "Aerial", "General"]),
+      category: z.enum(["Real Estate", "Commercial", "Branding", "Aerial", "Marketing", "General"]),
       author: z.string().default("Sarah Lenz"),
       image: image(),
       imageAlt: z.string(),
+      // Optional extra visuals shown in a simple row between the article
+      // body and the closing CTA — not inline-anchored to specific
+      // paragraphs (keeps authoring a post to plain Markdown, no
+      // image-placement syntax to learn). Omit entirely for a post that
+      // only needs its one hero image, same as the original three posts.
+      supportingImages: z
+        .array(z.object({ src: image(), alt: z.string() }))
+        .max(3)
+        .default([]),
       // Placeholder posts ship with the initial build so the homepage
       // preview has something to show. Set to false once real posts
       // replace them.
