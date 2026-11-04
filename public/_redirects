@@ -4,19 +4,22 @@
 # real content — /category/all-products, /my-addresses, /cart-page) are intentionally NOT redirected
 # per the audit's recommendation and are left to 404.
 
-# thelenzway.com is now the primary domain (LENZ's marketing-led repositioning). lenzphotos.com
-# and throughthelenzphoto.com are attached to this same Netlify site as domain aliases rather than
-# a separate site, which means Netlify serves this site's real content under those hostnames
-# directly rather than redirecting — the automatic "redirect non-primary to primary" behavior only
-# covers the apex/www pair of the SAME registered domain, not a different aliased domain. These
-# host-scoped rules force every request on any legacy hostname to the new canonical domain first,
-# preserving the path; the unqualified rules below then handle the old-Wix-path-specific remapping
-# as a second hop once the request lands on www.thelenzway.com. Must stay first in this file so
-# they win over the path-only rules for requests still arriving on the legacy hostnames.
+# thelenzway.com is now the primary domain (LENZ's marketing-led repositioning). lenzphotos.com,
+# throughthelenzphoto.com, and ruralrootsmarketing.com (a separate marketing business being merged
+# into LENZ) are attached to this same Netlify site as domain aliases rather than a separate site,
+# which means Netlify serves this site's real content under those hostnames directly rather than
+# redirecting — the automatic "redirect non-primary to primary" behavior only covers the apex/www
+# pair of the SAME registered domain, not a different aliased domain. These host-scoped rules force
+# every request on any legacy/merged hostname to the new canonical domain first, preserving the
+# path; the unqualified rules below then handle the old-Wix-path-specific remapping as a second hop
+# once the request lands on www.thelenzway.com. Must stay first in this file so they win over the
+# path-only rules for requests still arriving on the legacy hostnames.
 https://throughthelenzphoto.com/*      https://www.thelenzway.com/:splat   301!
 https://www.throughthelenzphoto.com/*  https://www.thelenzway.com/:splat   301!
 https://lenzphotos.com/*               https://www.thelenzway.com/:splat   301!
 https://www.lenzphotos.com/*           https://www.thelenzway.com/:splat   301!
+https://ruralrootsmarketing.com/*      https://www.thelenzway.com/:splat   301!
+https://www.ruralrootsmarketing.com/*  https://www.thelenzway.com/:splat   301!
 
 /about                          /about/                          301
 /contact                        /contact/                        301
